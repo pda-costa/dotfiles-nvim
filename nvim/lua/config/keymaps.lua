@@ -5,6 +5,11 @@ vim.keymap.set("i", "{", "{}<Left>")
 vim.keymap.set("i", "\"", "\"\"<Left>")
 vim.keymap.set("i", "'", "''<Left>")
 
+
+-- navigation entre les buffer suivant et précédent.
+vim.keymap.set("n", "<leader>n", ":bn<CR>")
+vim.keymap.set("n", "<leader>p", ":bp<CR>")
+
 -- vim window navigation keymap
 vim.keymap.set("n", "<C-a>", "<C-w>h", { noremap = true, silent = true })
 vim.keymap.set("n", "<C-l>", "<C-w>l", { noremap = true, silent = true })
@@ -37,10 +42,12 @@ vim.keymap.set('n',"<leader>vt", function()
   vim.cmd("normal! A")
 end)
 
-
-
 vim.keymap.set("t", "<Esc>", [[<C-\><C-n>]], { silent = true })
 
+-- Ouvrir directement ton fichier todos
+vim.keymap.set('n', '<leader>on', function()
+  vim.cmd('edit ~/ODYSSEE/Lot_en_cours/note.md')
+end, { desc = 'Tasks: ouvrir note.md' })
 
 vim.keymap.set("n", "<leader>s", function()
   vim.opt.spell = not vim.opt.spell:get()

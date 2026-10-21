@@ -1,3 +1,12 @@
+--return{
+--  "catppuccin/nvim",
+--  priority = 1000,
+--  lazy = false,
+--  name = "catppuccin",
+--  config = function()
+--    vim.cmd.colorscheme "catppuccin-frappe"
+--   end
+--}
 return {
   "catppuccin/nvim",
   name = "catppuccin",
@@ -5,7 +14,9 @@ return {
   lazy = false,
   config = function()
     require("catppuccin").setup({
+      --flavour = "frappe", -- le plus proche de PyCharm
       flavour = "macchiato", -- le plus proche de PyCharm
+      --flavour = "mocha", -- le plus proche de PyCharm
       transparent_background = false,
 
       styles = {

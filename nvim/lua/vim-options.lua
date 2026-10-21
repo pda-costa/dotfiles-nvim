@@ -42,33 +42,6 @@ end
 vim.opt.tabline = "%!v:lua.simple_tabline()"
 -- vim.opt.showtabline = 2
 
--- auto close pairs
-vim.keymap.set("i", "(", "()<Left>")
-vim.keymap.set("i", "[", "[]<Left>")
-vim.keymap.set("i", "{", "{}<Left>")
-vim.keymap.set("i", "\"", "\"\"<Left>")
-vim.keymap.set("i", "'", "''<Left>")
-
--- vim window navigation keymap
-vim.keymap.set("n", "<C-a>", "<C-w>h", { noremap = true, silent = true })
-vim.keymap.set("n", "<C-l>", "<C-w>l", { noremap = true, silent = true })
-vim.keymap.set("n", "<C-j>", "<C-w>j", { noremap = true, silent = true })
-vim.keymap.set("n", "<C-k>", "<C-w>k", { noremap = true, silent = true })
-
-vim.keymap.set("n", "<leader>vn", ":vnew<CR>", {silent = true})
-
--- mode visuel : indent/désindent sans perdre la sélection
-vim.keymap.set("v", "<Tab>", ">gv")
-vim.keymap.set("v", "<S-Tab>", "<gv")
-
-vim.keymap.set('n',"<leader>t", function()
-  vim.cmd.new()
-  vim.cmd.term()
-  vim.cmd.wincmd("J")
-  vim.api.nvim_win_set_height(0, 5)
-end)
-
-vim.keymap.set("t", "<Esc>", [[<C-\><C-n>]], { silent = true })
 
 -- orhtographe
 vim.opt.spell = true

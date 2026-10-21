@@ -34,22 +34,27 @@ return{
       builtin.find_files { cwd = vim.fn.stdpath("config") }
     end)
     -- Toutes les tâches non faites dans tous les fichiers
-    vim.keymap.set('n', '<leader>st', function()
+    vim.keymap.set('n', '<leader>ku', function()
       require('telescope.builtin').grep_string({
         search = '- [ ]',
         prompt_title = 'Tâches en cours',
       })
     end, { desc = 'Tasks: non faites' })
+    -- Toutes les tâches faites dans tous les fichiers
+    vim.keymap.set('n', '<leader>kd', function()
+      require('telescope.builtin').grep_string({
+        search = '- [x]',
+        prompt_title = 'Tâches accomplies',
+      })
+    end, { desc = 'Tasks: accomplies' })
+
+
     -- Toutes les tâches (faites + pas faites)
-    vim.keymap.set('n', '<leader>sa', function()
+    vim.keymap.set('n', '<leader>ka', function()
       require('telescope.builtin').live_grep({
-        default_text = '- \\[ \\]',
+        default_text = '- \\[',
         prompt_title = 'Toutes les tâches',
       })
     end, { desc = 'Tasks: toutes' })
-    -- Ouvrir directement ton fichier todos
-    vim.keymap.set('n', '<leader>fa', function()
-      vim.cmd('edit ~/notes/todos.md')
-    end, { desc = 'Tasks: ouvrir todos.md' })
   end,
 }
