@@ -2,8 +2,8 @@
 vim.keymap.set("i", "(", "()<Left>")
 vim.keymap.set("i", "[", "[]<Left>")
 vim.keymap.set("i", "{", "{}<Left>")
-vim.keymap.set("i", "\"", "\"\"<Left>")
-vim.keymap.set("i", "'", "''<Left>")
+-- vim.keymap.set("i", "\"", "\"\"<Left>")
+-- vim.keymap.set("i", "'", "''<Left>")
 
 -- vim window navigation keymap
 vim.keymap.set("n", "<C-a>", "<C-w>h", { noremap = true, silent = true })
