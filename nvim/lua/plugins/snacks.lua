@@ -1,11 +1,40 @@
 -- nvim/lua/plugins/snacks.lua
+
+local function set_rainbow()
+  vim.api.nvim_set_hl(0, "RainbowRed",    { fg = "#E06C75" })
+  vim.api.nvim_set_hl(0, "RainbowYellow", { fg = "#E5C07B" })
+  vim.api.nvim_set_hl(0, "RainbowBlue",   { fg = "#61AFEF" })
+  vim.api.nvim_set_hl(0, "RainbowOrange", { fg = "#D19A66" })
+  vim.api.nvim_set_hl(0, "RainbowGreen",  { fg = "#98C379" })
+  vim.api.nvim_set_hl(0, "RainbowViolet", { fg = "#C678DD" })
+  vim.api.nvim_set_hl(0, "RainbowCyan",   { fg = "#56B6C2" })
+end
+
+
 return {
   "folke/snacks.nvim",
   priority = 1000,
   lazy = false,
+  init = function()
+    set_rainbow()
+    -- Le thème efface les couleurs custom : on les remet après chargement
+    vim.api.nvim_create_autocmd("ColorScheme", { callback = set_rainbow })
+  end,
   opts = {
     picker = { enabled = true },
     explorer = { enabled = true},
+    indent = {
+      enabled = true,
+      animate = { enabled = false }, -- pas d'animation, tu n'aimes pas le fluide
+      indent = {
+        char = "┆",
+        hl = {
+          "RainbowRed", "RainbowYellow", "RainbowBlue", "RainbowOrange",
+          "RainbowGreen", "RainbowViolet", "RainbowCyan",
+        },
+      },
+      scope = { enabled = true },
+    },
   },
   keys = {
     { "<C-n>",      function() Snacks.explorer() end,   desc = "Explorateur" },
