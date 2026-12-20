@@ -18,7 +18,6 @@ return {
       },
 
       integrations = {
-        telescope = true,
         neotree = true,
       },
 

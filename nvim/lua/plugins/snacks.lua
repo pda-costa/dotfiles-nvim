@@ -23,6 +23,9 @@ return {
   opts = {
     picker = { enabled = true },
     explorer = { enabled = true},
+    terminal = { enabled = true},
+    scratch  = { enabled = true},
+    zen = { enabled = true, toggles = { dim = false }, win = { width = 120 } },
     indent = {
       enabled = true,
       animate = { enabled = false }, -- pas d'animation, tu n'aimes pas le fluide
@@ -37,26 +40,45 @@ return {
     },
     dashboard = {
       enabled = true,
+      width = 60,
+      pane_gap = 4,
       preset = {
             header =[[
-                                                                             
-                                                                           
-             ████ ██████           █████      ██                     
-            ███████████             █████                             
-            █████████ ███████████████████ ███   ███████████   
-           █████████  ███    █████████████ █████ ██████████████   
-          █████████ ██████████ █████████ █████ █████ ████ █████   
-        ███████████ ███    ███ █████████ █████ █████ ████ █████  
-       ██████  █████████████████████ ████ █████ █████ ████ ██████ 
+                                                                                   
+                     ████ ██████           █████      ██                     
+                    ███████████             █████                             
+                    █████████ ███████████████████ ███   ███████████   
+                   █████████  ███    █████████████ █████ ██████████████   
+                  █████████ ██████████ █████████ █████ █████ ████ █████   
+                ███████████ ███    ███ █████████ █████ █████ ████ █████  
+               ██████  █████████████████████ ████ █████ █████ ████ ██████ 
       ]],
       },
-    },
-    zen = {
-      enabled = true,
-      win = { width = 120 },
-    },
+      sections = {
+        { section = "header" },
+        { section = "keys", gap = 1, padding = 1 },
 
+        -- Espaceur : pousse la colonne de droite au niveau de "Find File"
+        { pane = 2, text = " ", padding = 11 },
 
+        { pane = 2, icon = " ", title = "Recent Files", section = "recent_files", indent = 2, padding = 1 },
+        { pane = 2, icon = " ", title = "Projects", section = "projects", indent = 2, padding = 1 },
+        {
+        pane = 2,
+        icon = " ",
+        title = "Git Status",
+        section = "terminal",
+        enabled = function() return Snacks.git.get_root() ~= nil end,
+        cmd = "git status --short --branch --renames",
+        height = 5,
+        padding = 1,
+        ttl = 5 * 60,
+        indent = 3,
+        },
+
+        { section = "startup" },
+        },
+    },
 
   },
   keys = {
@@ -68,5 +90,6 @@ return {
     { "<leader>fh", function() Snacks.picker.help() end,    desc = "Aide" },
     { "<leader>en", function() Snacks.picker.files({ cwd = vim.fn.stdpath("config") }) end, desc = "Config nvim" },
     { "<leader>z", function() Snacks.zen() end, desc = "Mode zen" },
+    { "<leader>.", function() Snacks.scratch() end, desc = "Bloc-notes" },
   },
 }
