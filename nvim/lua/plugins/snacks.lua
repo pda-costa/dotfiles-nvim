@@ -32,9 +32,7 @@ return {
       indent = {
         char = "┆",
         hl = {
-          "RainbowRed", "RainbowYellow", "RainbowBlue", "RainbowOrange",
-          "RainbowGreen", "RainbowViolet", "RainbowCyan",
-        },
+          "RainbowRed", "RainbowYellow", "RainbowBlue", "RainbowOrange", "RainbowGreen", "RainbowViolet", "RainbowCyan" },
       },
       scope = { enabled = true },
     },
