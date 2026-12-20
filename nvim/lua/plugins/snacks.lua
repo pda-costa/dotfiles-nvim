@@ -25,6 +25,12 @@ return {
     explorer = { enabled = true},
     terminal = { enabled = true},
     scratch  = { enabled = true},
+    notifier = {
+      enabled = true,
+      timeout = 3000,                   -- durée d'affichage en ms (3 secondes)
+      level = vim.log.levels.WARN,      -- seuil : WARN et ERROR seulement
+      style = "compact",                -- petit format, peu envahissant
+    },
     zen = { enabled = true, toggles = { dim = false }, win = { width = 120 } },
     indent = {
       enabled = true,
@@ -84,10 +90,12 @@ return {
     { "<C-p>",      function() Snacks.picker.files() end,   desc = "Fichiers" },
     { "<leader>fg", function() Snacks.picker.grep() end,    desc = "Recherche dans le contenu" },
     { "<leader>fb", function() Snacks.picker.buffers() end, desc = "Buffers" },
-    { "<leader>fo", function() Snacks.picker.recent() end,  desc = "Fichiers récents" },
+    { "<leader>fo", function() Snacks.picker.recent() end,  desc = "Fichiers récents"},
     { "<leader>fh", function() Snacks.picker.help() end,    desc = "Aide" },
     { "<leader>en", function() Snacks.picker.files({ cwd = vim.fn.stdpath("config") }) end, desc = "Config nvim" },
     { "<leader>z", function() Snacks.zen() end, desc = "Mode zen" },
     { "<leader>.", function() Snacks.scratch() end, desc = "Bloc-notes" },
+    { "<leader>un", function() Snacks.notifier.hide() end,         desc = "Fermer les notifications" },
+    { "<leader>nh", function() Snacks.notifier.show_history() end, desc = "Historique des notifications" },
   },
 }
