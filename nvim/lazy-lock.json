@@ -3,7 +3,6 @@
   "catppuccin": { "branch": "main", "commit": "df22a7035ee14966a4d3ed0af104d302d3c73a30" },
   "diffview.nvim": { "branch": "main", "commit": "4516612fe98ff56ae0415a259ff6361a89419b0a" },
   "gitsigns.nvim": { "branch": "main", "commit": "af9d944f1975414b5642cc189fb80af65f04d547" },
-  "indent-blankline.nvim": { "branch": "master", "commit": "241f445e6b6e71880a5c535d450e36d9e85c9f61" },
   "lazy.nvim": { "branch": "main", "commit": "306a05526ada86a7b30af95c5cc81ffba93fef97" },
   "lualine.nvim": { "branch": "master", "commit": "221ce6b2d999187044529f49da6554a92f740a96" },
   "neogit": { "branch": "master", "commit": "d2e984a303db33cf8575201b6a96e29bf757bbcf" },
@@ -12,7 +11,6 @@
   "nvim-web-devicons": { "branch": "master", "commit": "a4ae0b8c865d28e45eb364168ec0548cc54ab82b" },
   "plenary.nvim": { "branch": "master", "commit": "74b06c6c75e4eeb3108ec01852001636d85a932b" },
   "snacks.nvim": { "branch": "main", "commit": "c3c86b1f7bd0b5da81f04d6a36b137ae50f2f44e" },
-  "telescope.nvim": { "branch": "master", "commit": "1e1bab730218eaf97fce743be3f56e51075928ac" },
   "treesj": { "branch": "main", "commit": "9f349ba62c524f065d6f43254d731ddf8319b9bf" },
   "zen-mode.nvim": { "branch": "main", "commit": "8564ce6d29ec7554eb9df578efa882d33b3c23a7" }
 }

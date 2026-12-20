@@ -35,6 +35,29 @@ return {
       },
       scope = { enabled = true },
     },
+    dashboard = {
+      enabled = true,
+      preset = {
+            header =[[
+                                                                             
+                                                                           
+             ████ ██████           █████      ██                     
+            ███████████             █████                             
+            █████████ ███████████████████ ███   ███████████   
+           █████████  ███    █████████████ █████ ██████████████   
+          █████████ ██████████ █████████ █████ █████ ████ █████   
+        ███████████ ███    ███ █████████ █████ █████ ████ █████  
+       ██████  █████████████████████ ████ █████ █████ ████ ██████ 
+      ]],
+      },
+    },
+    zen = {
+      enabled = true,
+      win = { width = 120 },
+    },
+
+
+
   },
   keys = {
     { "<C-n>",      function() Snacks.explorer() end,   desc = "Explorateur" },
@@ -44,5 +67,6 @@ return {
     { "<leader>fo", function() Snacks.picker.recent() end,  desc = "Fichiers récents" },
     { "<leader>fh", function() Snacks.picker.help() end,    desc = "Aide" },
     { "<leader>en", function() Snacks.picker.files({ cwd = vim.fn.stdpath("config") }) end, desc = "Config nvim" },
+    { "<leader>z", function() Snacks.zen() end, desc = "Mode zen" },
   },
 }
