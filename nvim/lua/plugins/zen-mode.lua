@@ -4,7 +4,7 @@ return {
     opts = {
       window = {
         backdrop = 0.95,
-        width = 120,
+        width = 250,
         options = {
           number = true,
           relativenumber = true,

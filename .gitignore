@@ -10,3 +10,7 @@ nvim/lazy-lock.json
 # Cache et données locales
 nvim/plugin/
 *.log
+
+local/share/nvim
+cache/nvim 
+state/nvim 
